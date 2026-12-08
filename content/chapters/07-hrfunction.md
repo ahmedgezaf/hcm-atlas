@@ -8,7 +8,7 @@ subtitle: The vocabulary HR directors use — speak it fluently
 hue: 46
 minutes: 9
 labs: fte, ulrich, who-decides
-terms: headcount, fte-full-time-equivalent, attrition-turnover, org-chart, solid-line-vs-dotted-line-reporting, hrbp-hr-business-partner, centers-of-excellence-coe, shared-services-hr-operations, ulrich-model
+terms: headcount, fte-full-time-equivalent, attrition-turnover, org-chart, solid-line-vs-dotted-line-reporting, hrbp-hr-business-partner, centers-of-excellence-coe, shared-services-hr-operations, ulrich-model, job-analysis-vs-job-evaluation, compa-ratio, turnover-rate
 ---
 
 A consultant does not need HR theory, but does need to speak HR's language fluently enough that an HR director never has to slow down. This chapter covers the metrics that appear in every reporting conversation and the way large HR functions are organized, which explains who owns which decision.

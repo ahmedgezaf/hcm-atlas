@@ -1683,5 +1683,863 @@
       "context-sensitive-segment",
       "dff-descriptive-flexfield"
     ]
+  },
+  {
+    "chapter": "org",
+    "question": "Legal employer vs PSU?",
+    "answer": "The legal employer employs the worker and owns the work relationship. The PSU pays and reports payroll tax and social insurance. Many legal employers can belong to one PSU; a legal employer belongs to only one.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What is an LDG and how many do you need?",
+    "answer": "A partition for payroll data (elements, balances, payroll definitions, formulas) with a country and currency. At least one per country where the enterprise operates; each PSU belongs to one LDG; one LDG can hold many PSUs.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Where is a PSU linked to its LDG?",
+    "answer": "Manage Legal Entity HCM Information, Payroll Statutory Unit tab, Associated Legislative Data Group. Some localizations create the LDG automatically, so always confirm the PSU tab shows the right one.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Does Oracle support a holding company model?",
+    "answer": "Yes: one entity as PSU with others as legal employers that name it as their parent PSU (Model 2).",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Can one company keep its own worker number sequence?",
+    "answer": "Yes, on its HCM information. The legal employer setting wins over the enterprise one; numbers are then not unique across the group.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Can a legal employer's employment model change after go-live?",
+    "answer": "Usually yes. Single and Multiple Assignments can switch at any time; moving away from a contract model needs no work relationships yet.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What happens below the minimum working age?",
+    "answer": "A warning on hire, not a block.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What is the difference between a TRU and a reporting establishment?",
+    "answer": "TRU: tax and social insurance reporting, child of a PSU. Reporting establishment: HR statutory reporting. One LRU can be both.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Where do you create a TRU?",
+    "answer": "Create the LRU (or use the main one), then classify it in Legal Reporting Unit HCM Information. It can't be marked when created.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Where do Saudi GOSI and wage protection IDs go?",
+    "answer": "PSU tab, Saudi Arabia Payroll Statutory Unit Information: GOSI Office Code and Ministry of Labor Employer ID (both required).",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Why can't you hire into a legal entity you just created?",
+    "answer": "It isn't flagged as a legal employer (or has no PSU), or the hire date is before its start date.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Legal address vs location?",
+    "answer": "The legal address is where a legal entity is registered and prints on statutory reports. A location is where work happens and is picked on assignments, departments and positions.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Why can't a user find a department during a hire?",
+    "answer": "The department is in a set the business unit doesn't use, it starts after the hire date, or it is inactive.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "How do you make HR Operations a sub-department of HR?",
+    "answer": "Not on the department page: build an organization or department tree and place it under HR there.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What are the steps to build an organization tree?",
+    "answer": "Create the tree on PER_ORG_TREE_STRUCTURE, create a version, add nodes, then set it Active. Activating runs the audit and the flattening automatically; run them by hand only after editing an active version.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Why flatten a tree?",
+    "answer": "Reports, security and OTBI read the flattened tables. Row flattening holds every ancestor pair; column flattening holds each node's ancestors by level.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Can you change an active tree version without deactivating it?",
+    "answer": "Yes, tick Update tree nodes while keeping the tree version active. Changes save immediately and must be audited again before flattening.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Why can't you add a legal entity to the organization tree?",
+    "answer": "It isn't an HCM organization yet: it needs the legal employer or PSU flag.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Action type vs action vs action reason?",
+    "answer": "The type is predefined and decides what the transaction does; the action is the configurable name under a type; the reason says why. Reasons are optional and mainly for reporting.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Can you create a new action type?",
+    "answer": "No. You create actions and attach them to the predefined types.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Which workforce structures are set-enabled?",
+    "answer": "Locations, departments, jobs and grades (and others such as grade ladders). Positions belong to a business unit.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "Grade with steps vs without?",
+    "answer": "Without: one band per grade. With: fixed points inside the grade, ending at a ceiling step.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "Range vs value grade rate?",
+    "answer": "Range: min, mid, max salary band. Value: one amount per grade, such as an allowance.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "Where does a grade rate's currency come from?",
+    "answer": "Its legislative data group, which can't be changed later.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "Job vs position?",
+    "answer": "A job is the generic role; a position is one seat of it in a BU and department, with headcount.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "What must a position have before you hire into it?",
+    "answer": "Job, department, BU and hiring status Approved.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "What do PER_ENFORCE_VALID_GRADES and PER_DEFAULT_GRADE_FROM_JOB_POSITION do?",
+    "answer": "Restrict assignment grades to valid grades, and default the grade from the position or job.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "Global vs context DFF segment?",
+    "answer": "Global shows on every record; context shows only for the chosen context value.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "Why would a DFF field not show in an OTBI analysis?",
+    "answer": "The segment is not BI Enabled, or the Import Oracle Fusion Data Extensions for Transactional Business Intelligence process was not run after deployment.",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "Why customize pages before the CRP?",
+    "answer": "Oracle hides many fields, some mandatory later; showing them all lets the customer decide what to keep.",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "Can you undo a published sandbox?",
+    "answer": "No. Create a new sandbox and reverse the change there.",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "Design Studio vs Page Composer?",
+    "answer": "Transaction Design Studio for responsive pages, Page Composer for classic pages, Visual Builder Studio business rules for Redwood pages.",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "What does an empty rule criteria mean in Design Studio?",
+    "answer": "The rule applies to everyone.",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "Is hiding a menu item in Structure a security control?",
+    "answer": "No. Access comes from roles and privileges.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "Function security vs data security?",
+    "answer": "Function: what you can do (roles, privileges). Data: whose data (security profiles).",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "What is a data role?",
+    "answer": "A job role (usually a custom copy) plus security profiles, at most one per type.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "Which role types can be given to a user?",
+    "answer": "Abstract, job and data roles; not duty roles or privileges.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "Why copy a predefined role?",
+    "answer": "ORA_ roles are locked: only custom data security policies and users can be added. To change privileges or the hierarchy, copy it.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "How does the org tree affect security?",
+    "answer": "An organization profile by hierarchy gives the top node and everything below it in the flattened tree.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "Person vs public person security profile?",
+    "answer": "Person: who you can manage in My Client Groups. Public person: who you can find in search.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "How does a line manager see their team?",
+    "answer": "The Line Manager abstract role carries a person profile by manager hierarchy.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "What is area of responsibility?",
+    "answer": "The scope recorded on the HR person, read by a profile set to secure by AOR.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "What is Simulate Navigator for?",
+    "answer": "To see the menu a role reaches and which roles or privileges grant a locked page.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "What are the steps to build a security solution?",
+    "answer": "Copy the job role, trim it, build the trees, create the security profiles, create the data role, assign it to the user.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "What does a user category control?",
+    "answer": "User name format, password policy and notifications.",
+    "terms": []
+  },
+  {
+    "chapter": "lifecycle",
+    "question": "What are you terminating?",
+    "answer": "The work relationship. Terminating it ends every assignment in it; to end one assignment out of several, end that assignment instead.",
+    "terms": []
+  },
+  {
+    "chapter": "personas",
+    "question": "What does self-service need before it works?",
+    "answer": "A user account linked to the person, a work email, a line manager, the Employee or Line Manager role through a role mapping, and security profiles on those roles.",
+    "terms": []
+  },
+  {
+    "chapter": "personas",
+    "question": "Why can't a new hire be found in search?",
+    "answer": "Keywords not refreshed (future-dated change or data load); run Update Person Search Keywords.",
+    "terms": []
+  },
+  {
+    "chapter": "personas",
+    "question": "A manager can't see a new report. Why?",
+    "answer": "Manager hierarchy not refreshed after a load, or the manager link is missing; run Refresh Manager Hierarchy.",
+    "terms": []
+  },
+  {
+    "chapter": "personas",
+    "question": "Employee vs Line Manager security?",
+    "answer": "View Own Record vs View Manager Hierarchy, both assigned on the abstract role, not through a data role.",
+    "terms": []
+  },
+  {
+    "chapter": "personas",
+    "question": "When is Retrieve Latest LDAP Changes run?",
+    "answer": "Once at implementation, then only after a release update or when roles differ between the Security Console and Manage User Account.",
+    "terms": []
+  },
+  {
+    "chapter": "personas",
+    "question": "Copy the abstract role or use Oracle's?",
+    "answer": "Use Oracle's unless its privileges must change; a copy needs its own role mapping.",
+    "terms": []
+  },
+  {
+    "chapter": "modules",
+    "question": "What is Oracle Fusion HCM, and where does Core HR (Global HR) fit?",
+    "answer": "It's Oracle's cloud HR suite. Global HR is the foundation: enterprise and workforce structures, person and employment records, security and self-service. Payroll, Absence, Talent and Compensation all read from it, so if Global HR is wrong, everything downstream is wrong. Likely follow-up: Which modules depend on Global HR? Don't: Don't call it an on-premise product or say you can customise its code.",
+    "terms": []
+  },
+  {
+    "chapter": "modules",
+    "question": "What's an offering, and which one holds Core HR?",
+    "answer": "An offering is a licensed product bundle in Setup and Maintenance. Core HR, Payroll and Absence are in Workforce Deployment. Workforce Development has talent; Compensation Management has comp and benefits. If a setup task doesn't appear, the first check is whether its offering and functional area are enabled. Likely follow-up: What's a functional area? What's an opt-in feature?",
+    "terms": []
+  },
+  {
+    "chapter": "modules",
+    "question": "What is Redwood, and why should a functional consultant care?",
+    "answer": "Redwood is Oracle's newest UI. Each page is switched on by a profile option, and new features and the AI agents only come on Redwood pages. It changes how you configure: Redwood pages are extended with Visual Builder Studio, and many need Oracle Search indexing before lists and searches work. Likely follow-up: Which profile option must be on for any Redwood page? (ORA_HCM_VBCS_PWA_ENABLED) Don't: Don't assume sandbox TDS rules change a Redwood page.",
+    "terms": []
+  },
+  {
+    "chapter": "modules",
+    "question": "How does Oracle release updates, and how does that affect a project?",
+    "answer": "Four mandatory updates a year (26A to 26D). Test pods get each update about two weeks before production. On a project you read the What's New notes, decide on opt-in features and retest key flows in test before the update reaches production. Likely follow-up: How would you find out what changed in 26D? Don't: Don't say the customer can skip an update.",
+    "terms": []
+  },
+  {
+    "chapter": "modules",
+    "question": "What are the three self-service 'seats'?",
+    "answer": "Me for employees, My Team for line managers, My Client Groups for HR and admins. The same transaction, say an absence, can be started from any of them depending on who's doing it.",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "Walk me through setting up Core HR on a brand-new pod.",
+    "answer": "Create an implementation user with the setup roles, then run Retrieve Latest LDAP Changes. Enable the Workforce Deployment offering. Build the enterprise structure with the ESC after the customer signs off the technical summary. Set up geographies and address formats for each country. Then Enterprise HCM Information, legal entity HCM information, business units and set assignments, profile options, locations, departments, lookups, grades, grade rates, ladders, job families, jobs, positions, trees, actions and reasons, flexfields and role provisioning rules. Likely follow-up: Why does order matter? Give one dependency. Don't: Don't start with jobs before sets exist.",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "What is the implementation user, and why run Retrieve Latest LDAP Changes after creating it?",
+    "answer": "It's the first user, given roles like Application Implementation Consultant and IT Security Manager so it can do all the setup. Users and roles also live in the identity directory; Retrieve Latest LDAP Changes copies them into the application's security tables so the roles actually work. You run it once during implementation, then sign out and back in. Likely follow-up: Which role opens all setup tasks? (Application Implementation Consultant)",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "A user says a setup task doesn't exist. What do you check?",
+    "answer": "Is the offering and functional area enabled? Does the user have Application Implementation Consultant (or the right setup role)? Did they sign out and back in after the role was added? Has Oracle renamed the task? Search one keyword instead of the full name.",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "Is an implementation project mandatory?",
+    "answer": "No. It's a checklist that wraps an offering's tasks so they can be assigned and tracked, which helps on a big team. You can open any task directly by searching for it in Setup and Maintenance. Likely follow-up: How would you move setup to production? (configuration packages)",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "How do you move setup from test to production?",
+    "answer": "Mostly with configuration packages from Setup and Maintenance: export from the source pod, import into the target. Some data, like workers or large lists of jobs and positions, is easier to load with HDL. Whatever you do, keep a setup document so you can redo anything by hand. Likely follow-up: What doesn't move well in a configuration package?",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What does the Enterprise Structures Configurator do, and can you undo it?",
+    "answer": "It's an interview-style wizard that builds divisions, legal entities, business units, reference data sets and set assignments, then loads them. You download the Technical Summary Report for the customer to sign off before loading. Oracle does have a Roll Back Configuration button, but it fails once anything has been built on those structures, so in practice you treat the load as one-shot and use individual tasks afterwards. Course notes often put it as 'reset needs an SR'. Likely follow-up: What's in the technical summary report? Don't: Don't say it can never be rolled back, and don't say it can always be.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What's the difference between a legal entity and a legal employer?",
+    "answer": "A legal entity is any registered company. A legal employer is a legal entity flagged as employing people. Every work relationship is with exactly one legal employer. A holding company can be a legal entity without employing anyone. Likely follow-up: Where do you flag it? Don't: Don't use the two words as synonyms.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What's a payroll statutory unit (PSU)?",
+    "answer": "The legal entity responsible for paying workers and reporting payroll tax and social insurance. One PSU can cover several legal employers, but each legal employer belongs to only one PSU. In class we had two models: each company is its own legal employer and PSU, or a holding company is the PSU for the whole group. Likely follow-up: When would you use one PSU for the group?",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What's a legislative data group, and how many do you need?",
+    "answer": "It partitions payroll and related data by country: elements, balances, payroll definitions, grade rates. You need at least one per country you pay in. Each PSU belongs to one LDG. Likely follow-up: What else is tied to an LDG? (grade rates, salary basis) Don't: Don't confuse it with a reference data set.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What are LRUs and TRUs?",
+    "answer": "A legal reporting unit is the lowest level of a legal entity for government reporting; one is created with the legal entity. In HCM, an LRU used for tax and social insurance reporting is called a tax reporting unit. When you make a legal entity a PSU, its LRU comes across as a TRU, and you set it up in Manage Legal Reporting Unit HCM Information. Likely follow-up: What's a reporting establishment?",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What is a business unit in HCM terms?",
+    "answer": "A unit that does business functions such as HR. Assignments and positions belong to a BU, and the BU decides which reference data set people see when they pick jobs, grades, departments and locations. Likely follow-up: Can a BU span legal entities? (yes) Don't: Don't call a BU a department.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "Explain reference data sets and the Common Set.",
+    "answer": "A set is a container for shared structures. In HCM, departments, grades, jobs and locations live in sets. Each BU gets a default set; users see that set plus the Common Set, which everyone sees. Positions aren't in sets; they belong to the BU. Likely follow-up: What's set-enabled and what isn't? Don't: Don't say positions are in a set.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "When would you override a set assignment?",
+    "answer": "When one type of record should be shared differently from the BU's default. Example: each country BU has its own grades and departments, but jobs are global, so you point every BU's jobs at one shared Jobs set.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "An HR user creating an assignment in BU_X can't find the job 'Senior Analyst'. What do you check?",
+    "answer": "Which set the job is in, and which set BU_X uses for jobs (including any override). Whether the job is active on the assignment's effective date. Whether the user picked the right business unit first. If the job is in another BU's set, either move it, create it in the right set or put it in the Common Set. Likely follow-up: Can you change a job's set later?",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What is a division used for?",
+    "answer": "A line of business. It's optional and mostly for reporting, for example a group with Logistics and Technology divisions across several countries.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What happens if you set geography validation to Error for a country?",
+    "answer": "Addresses that don't match the loaded geography data can't be saved. That gives clean data but only works if the hierarchy is loaded and matches the mapping. Test with a real city and a made-up one, and use Warning while the data is incomplete. Likely follow-up: What are the three parts of a geography setup?",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What do you set in Manage Enterprise HCM Information?",
+    "answer": "Enterprise defaults: employment model, person number generation and initial number, worker numbers, work day information, job and position code generation, and position synchronization. Legal employers can override some of these in Manage Legal Entity HCM Information. Likely follow-up: Where did you see this in the application?",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What employment models are there, and can you change them later?",
+    "answer": "Single Assignment (the default), Single Assignment with Contract, Multiple Assignments, and Multiple Contracts with Single Assignment. You set it for the enterprise and can override per legal employer. Oracle only lets you change it while no work relationships exist there, so decide before go-live. Likely follow-up: When would you pick Multiple Assignments?",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What are the person number generation methods?",
+    "answer": "Manual; Automatic prior to submission, the default, which shows the number while creating the person but can leave gaps if the transaction is cancelled; and Automatic upon final save, which only assigns the number after approval. Automatic methods use one enterprise sequence, with an initial person number you can set. Likely follow-up: Our client wants different number ranges per person type. Can you do that? Don't: Don't promise separate ranges per person type out of the box.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What's the difference between a person number and a worker number?",
+    "answer": "Person number: one per person for life, across all work relationships. Worker number: optional, one per employee or contingent worker work relationship, generated manually or from an enterprise or legal employer sequence. If you use a legal employer sequence, worker numbers may not be unique across the enterprise.",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "What is position synchronization, and when do you switch it on?",
+    "answer": "When enabled, assignments inherit selected attributes from their position, such as department, job, location, grade and hours, and follow the position when it changes. You can allow overrides at assignment level. Switch it on before loading assignments, because turning it on later only affects current and future dates. Likely follow-up: What happens to the manager?",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "How does the HCM position hierarchy help with manager changes?",
+    "answer": "With position synchronization using the position hierarchy, a worker's line manager is whoever holds the parent position. When a manager leaves or moves, the reports don't need to be updated one by one; the new holder of the parent position becomes their manager. Likely follow-up: Position hierarchy vs position tree?",
+    "terms": []
+  },
+  {
+    "chapter": "org",
+    "question": "How are standard working hours defaulted?",
+    "answer": "For a position: Job, then Location, then Department, then Enterprise. For an assignment: Position, then Job, Location, Department, Legal Employer, Enterprise. The first level with a value wins. FTE is working hours divided by standard hours. Don't: Class gave a shorter order without location; quote Oracle's.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "Job vs position: what's the difference?",
+    "answer": "A job is the generic role, like Accountant, with no department, location or headcount. A position is that job placed in a specific BU and department with a budgeted headcount and FTE, and it exists whether or not anyone fills it. Jobs live in reference data sets; positions belong to the BU. Likely follow-up: When would you recommend positions?",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "When would you recommend position management to a client?",
+    "answer": "When they control headcount by seat: public sector, banks, large structured organisations, or anyone budgeting by approved position. Positions add maintenance, so a flat company that hires to jobs may not need them. With position sync and the position hierarchy you also get managers and assignment values maintained automatically. Don't: Don't recommend positions by default for every client.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "What position types are there?",
+    "answer": "Single Incumbent: headcount 1 and FTE up to 1. Shared: headcount of one or more with an FTE. Pooled and None also exist. Oracle's docs only spell out the FTE and headcount rules for the first two, so I'd confirm Pooled and None behaviour on the pod.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "What do you need before you can hire into a position?",
+    "answer": "The position needs a job, department and business unit, and hiring status Approved. The job's or position's valid grades will limit the grade if PER_ENFORCE_VALID_GRADES is Y, and there should be open headcount or FTE. Likely follow-up: What happens if there's no open headcount?",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "Headcount vs FTE?",
+    "answer": "Headcount counts people; FTE measures workload. Someone working 20 hours against a 40-hour standard is 1 headcount and 0.5 FTE.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "Grades with steps vs without steps?",
+    "answer": "Without steps: one pay level per grade (G1, G2, G3). With steps: levels inside the grade (G1.A, G1.B, G1.C), common in public sector pay scales. The ceiling step is the highest step someone can progress to automatically in that grade.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "What's a grade rate, and what are value and range rates?",
+    "answer": "Money attached to grades. A value rate is a fixed amount per grade, typical for allowances. A range rate gives minimum, midpoint and maximum, typical for salary. Each grade rate has a rate type from GRADE_PAY_RATE_TYPE and belongs to an LDG, and the LDG can't be changed once the rate is created. Likely follow-up: Which rate type do salary ranges and ladders use? (Salary)",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "What is a grade ladder?",
+    "answer": "Grades in progression order, all without steps or all with steps. Ladders with steps hold the step rates, and a progression grade ladder lets the Grade Step Progression process move people up automatically. Likely follow-up: Ladder vs progression ladder?",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "Explain PER_ENFORCE_VALID_GRADES and PER_DEFAULT_GRADE_FROM_JOB_POSITION.",
+    "answer": "Both are site-level profile options. ENFORCE = Y means an assignment can only use the valid grades of its job or position (the position's win if both have them). DEFAULT = Y means if there's exactly one valid grade, it's filled in automatically.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "Job family vs job set?",
+    "answer": "A job set is a reference data set holding jobs, which controls who can see them. A job family groups related jobs for reporting, career paths and talent. Different jobs in the same family can sit in different sets.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "Why build trees, and what are the steps?",
+    "answer": "Trees give the hierarchy that reporting and data security use; class called them step one of a data security design. Steps: create the tree, create a version with the nodes, audit it, set it active, and row-flatten. Only one version can be active on a date. Likely follow-up: Organization, department and position trees: when each?",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "Action type, action and action reason: what's the difference?",
+    "answer": "Action types are Oracle's predefined events (Hire, Promotion, Termination), tied to business processes and approvals. Actions are your names for them, linked to an action type. Action reasons record why, linked to actions. Together they make reporting meaningful, for example promotions by reason. Likely follow-up: Give me one you configured.",
+    "terms": []
+  },
+  {
+    "chapter": "workforce",
+    "question": "A client wants a 'Mobile Allowance' rate per grade. How?",
+    "answer": "Add a code to the GRADE_PAY_RATE_TYPE lookup, then create a grade rate with that rate type, value per grade, in the right LDG and currency. Keep Salary for the actual salary ranges. Don't: Don't reuse the Salary rate type for an allowance.",
+    "terms": []
+  },
+  {
+    "chapter": "model",
+    "question": "Explain person, work relationship and assignment.",
+    "answer": "The person is the human, one record for life. A work relationship is their legal link with one legal employer, with start and end dates and a type such as employee or contingent worker. The assignment holds the job details inside it: BU, job, position, department, grade, manager, hours. Likely follow-up: Can one person have two work relationships at once?",
+    "terms": []
+  },
+  {
+    "chapter": "model",
+    "question": "Can a person have more than one work relationship or assignment? Example?",
+    "answer": "Yes. Different legal employers mean different work relationships, for example someone employed by two group companies at once. Within one work relationship you can have several assignments if the employment model allows it. One assignment is primary.",
+    "terms": []
+  },
+  {
+    "chapter": "model",
+    "question": "An employee moves from the Egypt company to the KSA company. How many person records after?",
+    "answer": "One. The Egyptian work relationship ends and a new one starts with the Saudi legal employer, with a new assignment and payroll relationship. The person record and history stay the same. Likely follow-up: What's the transaction called? (global transfer) Don't: Don't create a new person.",
+    "terms": []
+  },
+  {
+    "chapter": "model",
+    "question": "How do you rehire a former employee?",
+    "answer": "Start the hire; the duplicate check finds the existing person and you select them. Only a new work relationship and assignment are created. Skipping the match creates a duplicate person, which is painful to clean up.",
+    "terms": []
+  },
+  {
+    "chapter": "model",
+    "question": "Correct vs Update: explain with an example.",
+    "answer": "Someone is hired on 1 Jan at G10 and promoted on 1 Mar to G11. Update creates a new row from 1 Mar and keeps the January row, so history shows both. Correct overwrites the existing row, so history would show G11 from 1 Jan as if G10 never existed. Use Update for real changes and Correct only for mistakes. Likely follow-up: What happens if someone corrects a promotion? Don't: Don't say they're interchangeable.",
+    "terms": []
+  },
+  {
+    "chapter": "model",
+    "question": "What does 31-Dec-4712 mean in Fusion?",
+    "answer": "It's the 'end of time' effective end date on open-ended rows. A row ending 4712-12-31 is the current one.",
+    "terms": []
+  },
+  {
+    "chapter": "model",
+    "question": "System person types vs user person types?",
+    "answer": "System person types are Oracle's fixed types that drive behaviour: Employee, Contingent Worker, Nonworker, Pending Worker. User person types are your own labels under them, such as Permanent, Expat or Intern under Employee.",
+    "terms": []
+  },
+  {
+    "chapter": "model",
+    "question": "What's a pending worker?",
+    "answer": "A person created before their start date, for example after an offer, so onboarding can start. On the start date you convert them to employee or contingent worker.",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "Lookup vs value set?",
+    "answer": "A lookup is an Oracle list of codes and meanings used across the application, managed in Manage Common Lookups. A value set is a list you define to validate flexfield segments; it can be independent, dependent, subset, table-based or format-only. Likely follow-up: When would you use a table value set?",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "What are lookup configuration levels?",
+    "answer": "User: you can add, edit and delete codes. Extensible: you can add codes but not delete Oracle's. System: no new codes. Meanings can be changed at every level, and the level itself can't be changed. Example: GRADE_PAY_RATE_TYPE is extensible, which is how we added Mobile Allowance.",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "What are the value set validation types?",
+    "answer": "Format only (any value in a format, like a number between 18 and 60), Independent (your own list), Dependent (values depend on another segment's value, like cities per country), Subset (part of an independent set), and Table (values from a database table or view).",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "DFF vs EFF vs KFF?",
+    "answer": "A DFF adds custom fields to a page, with global segments that always show and context segments that depend on a context value. An EFF does the same but can hold several contexts at once, including multi-row ones, on extra pages. A KFF builds a code from segments; in HCM that's Job, Position, Grade, People Group and Costing.",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "A client wants a 'Position Level' field on positions, with different lists for managerial and staff positions. How?",
+    "answer": "A DFF on positions. Create value sets for the lists, then a context segment 'Position Classification' with contexts Managerial_Position and Staff_Position, each with its own segment and value set. Add any global segment that always shows. Deploy, ideally to a sandbox first, then sign out and back in to test. Likely follow-up: Why not an EFF?",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "Why do flexfield changes need deploying?",
+    "answer": "Segments only appear on pages after the flexfield is deployed, and users need to sign out and back in. On a shared pod deploying affects everyone, so test in a sandbox first.",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "What's a sandbox, and what's the risk of publishing?",
+    "answer": "A private layer where you change the UI (themes, navigator, page rules) and test before anyone else sees it. Publishing pushes it to all users and can't be rolled back; to undo you publish a new sandbox that reverses the change. Likely follow-up: Which tools can you enable in a sandbox?",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "What can Transaction Design Studio do?",
+    "answer": "Rules for responsive transactions such as Hire an Employee or Promote: show or hide sections and fields, make optional fields required, and target the rule by legal employer, country, role and similar criteria. Likely follow-up: Does it work on Redwood pages?",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "How do you configure a Redwood page like Hire an Employee?",
+    "answer": "With Visual Builder Studio: Business Rules in Express Mode is the Redwood equivalent of Transaction Design Studio, for showing, hiding, defaulting and validating fields. Since 24D/25B some Autocomplete validation rules from HCM Experience Design Studio also run on Redwood pages. TDS show/hide rules won't change a Redwood page; that's why the class TDS exercise had no effect on our pod. Don't: Don't say TDS controls Redwood pages.",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "How do you switch a page to Redwood?",
+    "answer": "Set ORA_HCM_VBCS_PWA_ENABLED to Y at site level, then the page's own profile option, for example ORA_PER_POSITIONS_REDWOOD_ENABLED. Many pages also need Oracle Search set up and the ingestion job run. On our pod Grades, Grade Rates, Jobs and Positions already open as Redwood pages.",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "Profile option levels?",
+    "answer": "Site applies to everyone, Product to one application, User to one person. The most specific level with a value wins.",
+    "terms": []
+  },
+  {
+    "chapter": "extend",
+    "question": "A Redwood search page shows no results even though records exist. What do you check?",
+    "answer": "Oracle Search: the search profile options, whether the ingestion job has run (and rerun after an upgrade or refresh), and the Compute Users ACL processes for data security. Then the user's data security.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "What role types does Fusion have?",
+    "answer": "Job roles for what you do (HR Specialist). Abstract roles for your relationship to the company (Employee, Line Manager), usually automatic. Duty roles are building blocks inside them. HCM data roles combine a job role with security profiles. Likely follow-up: Why pick ORA_ roles?",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "What's an HCM data role and a security profile?",
+    "answer": "A security profile defines a set of records: people, organizations, positions, LDGs, payrolls. An HCM data role is a job role plus the security profiles it can use, for example 'HR Specialist Egypt'. Oracle ships no data roles; you create them. Security profiles can also be assigned directly to abstract roles like Employee.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "What are role provisioning rules, and what options do they have?",
+    "answer": "Role mappings give roles automatically based on assignment conditions such as legal employer, department, job and assignment status. Options: Autoprovision (users who match get it automatically), Requestable (matching users can give it to others) and Self-requestable (users can ask for it). Run Autoprovision Roles for All Users after creating or changing mappings and after bulk-loading people. Likely follow-up: Give me one you built.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "Give an example of a role mapping you created.",
+    "answer": "On a training pod: AIX_HR_SPECIALIST_RULE. Conditions were legal employer AIX, department AIX_HR_DEP and HR assignment status Active; the role was ORA_PER_HUMAN_RESOURCE_SPECIALIST_JOB with Autoprovision. I didn't run the autoprovision process because the pod is shared.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "A new hire has no user account or is missing the Employee role. What do you check?",
+    "answer": "Whether user accounts are created automatically on hire, whether a role mapping covers their assignment (legal employer, assignment status, person type), whether Send Pending LDAP Requests has run, and then run Autoprovision Roles for All Users or the user-level autoprovision.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "An HR specialist can't see an employee. What do you check?",
+    "answer": "First, function: does their role allow the action? Then data: does their data role or security profile include that person, for example the right legal employer, department or area of responsibility? Also the effective date and whether the person is in a population the profile excludes.",
+    "terms": []
+  },
+  {
+    "chapter": "security",
+    "question": "Why do you pick the ORA_ version of a role?",
+    "answer": "ORA_ marks Oracle's current predefined roles. They're read-only, so you copy them to change them. Codes without ORA_ on a pod are older or copied versions. On a training pod the list showed PER_, ORA_PER_, _COPY and _GSE versions of HR Specialist; I picked the ORA_ one.",
+    "terms": []
+  },
+  {
+    "chapter": "hdl",
+    "question": "What tools do you use to load data into Fusion HCM?",
+    "answer": "HCM Data Loader for bulk loads, using .dat files through Data Exchange. HCM Spreadsheet Data Loader for business users working in spreadsheets. REST APIs for integrations. The UI for small volumes. For migration I'd use HDL with source keys.",
+    "terms": []
+  },
+  {
+    "chapter": "hdl",
+    "question": "Describe an HDL file.",
+    "answer": "A pipe-delimited .dat file per business object, for example Worker.dat or Job.dat, zipped and loaded through Data Exchange. A METADATA line names the columns; MERGE lines create or update; DELETE lines remove where Oracle allows it. You read the error report, fix and reload. Likely follow-up: Write me a METADATA line for a job.",
+    "terms": []
+  },
+  {
+    "chapter": "hdl",
+    "question": "Why use source keys in HDL?",
+    "answer": "SourceSystemOwner plus SourceSystemId gives every record a stable key from the legacy system, so you can reload, update and reconcile without depending on Oracle's internal IDs or codes that can change.",
+    "terms": []
+  },
+  {
+    "chapter": "hdl",
+    "question": "In what order do you load data?",
+    "answer": "Reference and structure data first (locations, departments, grades, jobs, positions), then workers, then things that hang off workers like salaries and element entries. Positions need their BU, job and department to exist first.",
+    "terms": []
+  },
+  {
+    "chapter": "reporting",
+    "question": "OTBI vs BI Publisher vs HCM Extracts?",
+    "answer": "OTBI for self-service analyses and dashboards on real-time subject areas, like headcount by department. BI Publisher for formatted documents and files with a data model and layout, like payslips or letters. HCM Extracts for recurring outbound files to third parties such as banks, including changes-only. Likely follow-up: The client wants a monthly bank file. Which?",
+    "terms": []
+  },
+  {
+    "chapter": "reporting",
+    "question": "What is Fast Formula?",
+    "answer": "Oracle's rule language for payroll calculations, absence accruals, eligibility and validation. A formula has DEFAULT statements, INPUTS, the calculation and a RETURN. The formula type decides which contexts and database items it can use. Likely follow-up: Write a formula that caps an allowance at 2,000.",
+    "terms": []
+  },
+  {
+    "chapter": "payroll",
+    "question": "What's the payroll setup chain?",
+    "answer": "LDG, then the payroll definition with its calendar, then elements with eligibility, then element entries on people. Salary basis links salary to an element. Balances accumulate results. Organization and personal payment methods decide how people are paid.",
+    "terms": []
+  },
+  {
+    "chapter": "payroll",
+    "question": "Element entry vs run result?",
+    "answer": "The element entry is the instruction attached to the person, for example housing allowance 2,000. The run result is what payroll actually calculated in a run. They can differ because of proration, formulas or eligibility.",
+    "terms": []
+  },
+  {
+    "chapter": "payroll",
+    "question": "Describe a monthly payroll cycle.",
+    "answer": "Check changes and element entries, run Calculate Payroll (or QuickPay for one person), review and fix, run prepayments, make payments (bank file), archive and publish payslips, run costing and transfer to GL. Likely follow-up: How do you fix one wrong person after the run? (rollback/retry)",
+    "terms": []
+  },
+  {
+    "chapter": "payroll",
+    "question": "What's payroll costing?",
+    "answer": "Assigning payroll results to GL accounts. Oracle builds each account segment by segment from the cost hierarchy (element, department, position, assignment and so on), then you transfer to the general ledger.",
+    "terms": []
+  },
+  {
+    "chapter": "absence",
+    "question": "Absence type vs absence plan? What plan types exist?",
+    "answer": "The absence type is what the employee books; the plan is the entitlement engine behind it. Plan types: accrual (balance builds over the year, like annual leave), qualification (entitlement triggered by an event with paid bands, like sick or maternity) and no entitlement (unpaid).",
+    "terms": []
+  },
+  {
+    "chapter": "payroll",
+    "question": "Name the Saudi payroll and compliance terms you know.",
+    "answer": "GOSI for social insurance; WPS and the Mudad platform for wage protection; Qiwa for labour services; Nitaqat for Saudization; end-of-service benefit. Oracle delivers a Saudi payroll localization, so on a KSA project you mainly configure and test it. Don't: Don't quote contribution rates unless you've checked them recently.",
+    "terms": []
+  },
+  {
+    "chapter": "payroll",
+    "question": "Oracle has no Egyptian payroll localization. How would you handle Egyptian social insurance?",
+    "answer": "Build it: elements for employee and employer contributions, a Fast Formula that applies the insurable wage floor and ceiling and the rates, balances to accumulate them, and keep the limits somewhere maintainable because they change every January.",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "Walk me through OUM's phases.",
+    "answer": "Inception: scope, high-level requirements and CRP1 to align users with standard Oracle on a demo pod. Elaboration: detailed requirements, fit-gap, CRP2 on the standard solution and CRP3 on the full solution with extensions. Construction: finish setup and RICEW, testing and UAT. Transition: setup document, training, production build, go-live. Production: support. Likely follow-up: What's Oracle's current method? (True Cloud Method)",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "What's a CRP?",
+    "answer": "A conference room pilot: a workshop where key users see their processes running in the system. In OUM, CRP1 aligns them with standard functionality, CRP2 shows the configured standard solution with their sample data, and CRP3 the full solution including customisations. Don't: assume CRP only comes after implementation starts; some course material places it there, so know both views.",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "What's a fit-gap, and how do you handle a gap?",
+    "answer": "Comparing each requirement with what the product does. For a gap, in order of preference: change configuration, use a workaround with standard features, change the business process, or build an extension (report, integration, formula). I'd push back on customisation unless the gap is real and worth maintaining.",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "SIT vs UAT?",
+    "answer": "SIT is the project team testing end-to-end flows and interfaces together. UAT is the customer's users running test scripts on realistic scenarios and signing off.",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "What is RICEW?",
+    "answer": "Reports, Interfaces, Conversions, Extensions and Workflows: the custom pieces a project builds beyond configuration. In OUM they're listed and specified in Elaboration and built in Construction.",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "What goes into a setup document, and why does it matter?",
+    "answer": "Every setup decision and value in the order you built it, with navigation and screenshots, so another consultant can rebuild production from it. A training-pod version can be done in the same shape: 27 steps, each with purpose, navigation, steps, values and notes.",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "What's Oracle's current implementation method?",
+    "answer": "Oracle True Cloud Method, the successor to OUM for cloud. Oracle also runs Cloud Success Navigator for implementation guidance and milestones, and in October 2026 announced Oracle AI Success Navigator. Most partners layer their own method on top.",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "A client insists on a requirement the system doesn't support. What do you do?",
+    "answer": "Understand the business reason first. Show the standard way and what it gives them. If it's still a gap, offer options with cost and risk: workaround, process change or extension. Record the decision. Don't promise before checking.",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "How do you keep up with Oracle changes?",
+    "answer": "Quarterly What's New and readiness notes, Oracle Help Center, Customer Connect, and testing new features on a pod. During this course I checked every class note against Oracle's docs and kept a list of where they differ.",
+    "terms": []
+  },
+  {
+    "chapter": "method",
+    "question": "What questions do you have for us?",
+    "answer": "Ask about: which modules and countries the team implements, how juniors are trained and paired, typical project length, whether they cover Egypt payroll (no Oracle localization) or KSA, and certification support.",
+    "terms": []
   }
 ]

@@ -8,7 +8,7 @@ subtitle: Three offerings, the modules inside them, and the seams that matter
 hue: 170
 minutes: 16
 labs: offering-map
-terms: offering, functional-area, requisition-and-job-offer, onboarding-journey, compensation-plan, benefits-enrolment, goal-and-performance-document, talent-review-and-succession, talent-profile, content-library, model-profile, development-goal, talent-pool, box-chart
+terms: offering, functional-area, requisition-and-job-offer, onboarding-journey, compensation-plan, benefits-enrolment, goal-and-performance-document, talent-review-and-succession, talent-profile, content-library, model-profile, development-goal, talent-pool, box-chart, oracle-fusion-cloud-hcm, saas, pod-instance-environment, setup-and-maintenance-fsm, feature-opt-in, task, scheduled-process-ess-job, service-request-sr, oracle-help-center-docs-oracle-com
 ---
 
 This atlas teaches three modules: core HR, absence and payroll. They are what a junior functional consultant in Egypt is hired to do, and depth in them is worth more than breadth across the suite. But a client's HR director will list Recruiting, Benefits and Goals in the same sentence as payroll, a screening call will ask which modules you have worked with, and a workshop will reach a point where somebody says "that comes from Recruiting" and the room moves on.

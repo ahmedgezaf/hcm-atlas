@@ -76,6 +76,7 @@ const ICONS = {
   /* ---- sections (nav row) ---- */
   'nav-home': '<path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/>',
   'nav-chapters': '<path d="M4 4h12a3 3 0 013 3v13H7a3 3 0 00-3 3z"/><path d="M4 4v16a3 3 0 013-3h12"/>',
+  'nav-guides': '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10.5l1.5 1.5 3-3"/><path d="M8.5 16.5h7"/>',
   'nav-labs': '<path d="M9 3v7l-5 9a2 2 0 002 3h12a2 2 0 002-3l-5-9V3"/><path d="M8 3h8M7 15h10"/>',
   'nav-glossary': '<path d="M4 6h16M4 12h10M4 18h7"/>',
   'nav-drill': '<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 4h14v12M8 12h4"/>',

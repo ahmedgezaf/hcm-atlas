@@ -8,7 +8,7 @@ subtitle: Person → work relationship → assignment. There is no employee tabl
 hue: 246
 minutes: 32
 labs: model
-terms: person, work-relationship, work-terms, assignment, payroll-relationship, concurrent-employment, global-transfer, worker-types, seniority-date, assignment-status, action-and-action-reason, primary-assignment, last-standard-process-date, payroll-relationship-rule, hr-status-and-payroll-status, global-temporary-assignment
+terms: person, work-relationship, work-terms, assignment, payroll-relationship, concurrent-employment, global-transfer, worker-types, seniority-date, assignment-status, action-and-action-reason, primary-assignment, last-standard-process-date, payroll-relationship-rule, hr-status-and-payroll-status, global-temporary-assignment, person-number, primary-assignment-primary-wr, two-tier-model-2-tier, system-person-type, user-person-type, contingent-worker, pending-worker, rehire, approvals-bpm
 ---
 
 This is the single most important structure in the product. Payroll, absence, security and reporting all read from it. If a new consultant learns only one chapter cold, it should be this one.

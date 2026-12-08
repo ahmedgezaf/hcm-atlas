@@ -8,7 +8,7 @@ subtitle: How projects actually run — and where the real finish line is
 hue: 62
 minutes: 9
 labs: method, fit-gap, cr-or-defect
-terms: fit-gap-analysis, crp-conference-room-pilot, sit-system-integration-testing, uat-user-acceptance-testing, cutover, freeze-period, hypercare, reconciliation, configuration-workbook, test-script, raid-log, change-request, oracle-true-cloud-method
+terms: fit-gap-analysis, crp-conference-room-pilot, sit-system-integration-testing, uat-user-acceptance-testing, cutover, freeze-period, hypercare, reconciliation, configuration-workbook, test-script, raid-log, change-request, oracle-true-cloud-method, oum, true-cloud-method-tcm, fit-gap, ricew, setup-document-configuration-workbook, parallel-payroll, post-production-test-ppt, cutover-go-live-hypercare, raid-log-change-request, cbap
 ---
 
 This is the vocabulary of how projects are delivered. Trainers and interviewers use it constantly, and using it correctly makes a consultant sound like someone who has been on a project rather than someone who has read about one. Oracle's current methodology for Fusion Cloud projects is the **Oracle True Cloud Method**, successor to older methodologies such as AIM — whose document codes still appear in conversation: BR100 for setup documents, MD050 for functional designs, TE040 for test scripts.

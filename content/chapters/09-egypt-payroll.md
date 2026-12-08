@@ -8,7 +8,7 @@ subtitle: The mechanics Oracle does not ship — and the consultant's biggest di
 hue: 4
 minutes: 11
 labs: insurance, tax
-terms: insurable-wage, social-insurance-contribution-rates, nosi, form-1-and-form-6, personal-exemption, progressive-tax-brackets, bracket-elimination-for-high-earners, martyrs-victims-fund-contribution, universal-health-insurance, minimum-wage-and-mandatory-annual-increment
+terms: insurable-wage, social-insurance-contribution-rates, nosi, form-1-and-form-6, personal-exemption, progressive-tax-brackets, bracket-elimination-for-high-earners, martyrs-victims-fund-contribution, universal-health-insurance, minimum-wage-and-mandatory-annual-increment, egypt-payroll-no-localization
 ---
 
 Oracle does not deliver a pre-built, maintained Egyptian payroll localization the way it does for some markets. The implementation partner builds the statutory rules — in elements, balances and Fast Formulas (Chapter 12). A consultant who knows the Egyptian mechanics is therefore useful on day one in a way that one who only knows the product is not.

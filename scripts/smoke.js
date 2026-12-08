@@ -193,6 +193,29 @@ const check = (name, pass, detail = '') => results.push({ name, pass, detail });
     return { bad, links, chapters: CH.length, deepCh: CH.filter(c => c.deep).length };
   });
   const mismatches = deep.bad;
+  // The implementation guides: every one listed, every one opens with real
+  // text, and every heading the index points at exists once it renders.
+  const guides = await page.evaluate(async () => {
+    const bad = []; let links = 0;
+    const want = {};
+    buildIndex().filter(r => r.nav.guide && r.nav.sec).forEach(r => { (want[r.nav.guide] = want[r.nav.guide] || []).push(r.nav.sec); });
+    location.hash = 'hcm/guides'; await new Promise(r => setTimeout(r, 150));
+    const listed = document.querySelectorAll('[data-guide]').length;
+    for (const g of GD) {
+      location.hash = g.domain + '/guides/' + g.id; await new Promise(r => setTimeout(r, 100));
+      const prose = document.querySelector('#prose');
+      if (!prose || prose.innerText.length < 400) { bad.push(g.id + ' -> empty'); continue; }
+      const dom = [...document.querySelectorAll('.prose h2')].map(h => h.id);
+      (want[g.id] || []).forEach(id => { if (!dom.includes(id)) bad.push(g.id + ' -> missing ' + id); });
+      dom.forEach(id => { if (!(want[g.id] || []).includes(id)) bad.push(g.id + ' -> unindexed ' + id); });
+      links += dom.length;
+    }
+    return { n: GD.length, listed, bad, links };
+  });
+  check('every implementation guide is listed, opens, and its sections resolve',
+    guides.n > 0 && guides.listed === guides.n && guides.bad.length === 0,
+    guides.bad.slice(0, 4).join(' | ') || `${guides.n} guides, ${guides.links} section links`);
+
   check('every section deep link resolves', mismatches.length === 0,
     mismatches.length ? mismatches.slice(0, 3).join(' | ') : `${deep.links} links across ${deep.chapters} chapters`);
 
@@ -218,7 +241,8 @@ const check = (name, pass, detail = '') => results.push({ name, pass, detail });
   await narrow.goto(FILE, { waitUntil: 'load' });
   await narrow.waitForTimeout(300);
   const targets = await narrow.evaluate(() =>
-    [...CH.map(c => 'chapters/' + c.id), ...LABS.map(l => 'labs/' + l.id), 'home', 'glossary', 'drill', 'about']);
+    [...CH.map(c => 'chapters/' + c.id), ...LABS.map(l => 'labs/' + l.id), 'home', 'glossary', 'drill', 'about',
+     ...(GD.length ? ['guides', ...GD.map(g => 'guides/' + g.id)] : [])]);
   const overflowing = [], empty = [], offscreen = [];
   for (const t of targets) {
     await narrow.evaluate(h => { location.hash = h; }, t);

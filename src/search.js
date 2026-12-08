@@ -10,6 +10,7 @@
 
 const KIND = {
   chapter:  { label: 'Chapter',  w: 30 },
+  guide:    { label: 'Guide',    w: 26 },
   section:  { label: 'Section',  w: 18 },
   term:     { label: 'Term',     w: 24 },
   lab:      { label: 'Lab',      w: 14 },
@@ -94,6 +95,34 @@ function buildIndex() {
     add('chapter', c.title, c.sub, deep ? std.whole + ' ' + deep.whole : std.whole, { ch: c.id });
   });
 
+  // Implementation guides: a row for each page and one for each of its
+  // sections, slugged exactly as renderGuide slugs them.
+  GD.forEach(g => {
+    const blocks = flattenChapter(g.html);
+    const taken = new Set();
+    let row = null, text = [];
+    const close = () => {
+      if (!row) return;
+      row.body = text.join(' ').replace(/\s+/g, ' ').trim();
+      row.bl = row.body.toLowerCase();
+      row = null; text = [];
+    };
+    blocks.forEach(b => {
+      if (b.el.tagName === 'H2') {
+        close();
+        if (b.sources) return;
+        add('section', b.el.textContent, g.title, '', { guide: g.id, sec: slugId(b.el.textContent, taken), hue: g.hue, d: g.domain });
+        row = rows[rows.length - 1];
+      } else if (row && !b.sources) {
+        text.push(b.el.textContent);
+      }
+    });
+    close();
+    add('guide', g.title, g.series + ' \u00b7 ' + g.sub,
+      blocks.filter(b => !b.sources).map(b => b.el.textContent).join(' ').replace(/\s+/g, ' ').trim(),
+      { guide: g.id, hue: g.hue, d: g.domain });
+  });
+
   allTerms().forEach(t => {
     const c = chById(t.ch);
     add('term', t.name, c ? c.title : '', [t.what, t.trap, t.ar, t.say].filter(Boolean).join(' '),
@@ -117,7 +146,7 @@ function buildIndex() {
   });
 
   // Chapters carry their own hue for the row accent.
-  rows.forEach(r => { const c = chById(r.nav.ch); if (r.nav.hue == null) r.nav.hue = c ? c.hue : 210; r.nav.d = c ? c.domain : DOMAINS[0].id; });
+  rows.forEach(r => { const c = chById(r.nav.ch); if (r.nav.hue == null) r.nav.hue = c ? c.hue : 210; r.nav.d = c ? c.domain : (r.nav.d || DOMAINS[0].id); });
   IDX = rows;
   return IDX;
 }
@@ -300,6 +329,7 @@ function palGo(i) {
     if (at >= 0) { D.idx = at; renderDrill($('#view')); }
     return;
   }
+  if (n.guide) return go('guides', n.sec ? { dom: d, guide: n.guide, sec: n.sec } : { dom: d, guide: n.guide });
   return go('chapters', n.sec ? { dom: d, ch: n.ch, sec: n.sec, depth: n.depth } : { dom: d, ch: n.ch });
 }
 

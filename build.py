@@ -96,7 +96,8 @@ def render_chapter_html(body):
     """Markdown -> HTML, with lab embeds and two specially-styled trailing sections."""
     body = re.sub(r"\[\[lab:([a-z0-9-]+)\]\]", r'<div class="lab-embed" data-lab="\1"></div>', body)
     body = re.sub(r"\[\[fig:([a-z0-9-]+)\]\]", r'<figure class="fig-embed" data-fig="\1"></figure>', body)
-    out = markdown.markdown(body, extensions=["fenced_code"])
+    # tables: the implementation guides use them; no chapter does.
+    out = markdown.markdown(body, extensions=["fenced_code", "tables"])
     sections = []
     for chunk in re.split(r"(?=<h2>)", out):
         if chunk.startswith("<h2>Common mistakes"):
@@ -122,6 +123,43 @@ def load_cover(name, chapter_id):
     if len(raw) > 400_000:
         print(f"  ! {name} is {len(raw)//1024} KB; covers above ~400 KB bloat the page badly")
     return f"data:{kind};base64,{base64.b64encode(raw).decode('ascii')}"
+
+
+GUIDES = CONTENT / "guides"
+GUIDE_REQUIRED = ("id", "num", "domain", "series", "title", "subtitle", "hue", "minutes", "updated", "source")
+
+
+def load_guides():
+    """Implementation guides: step-by-step build records, one page each, in
+    content/guides/NN-id.md. They are not chapters — no terms, no labs, no
+    place on the home map — so they carry their own, smaller frontmatter."""
+    if not GUIDES.exists():
+        return []
+    domain_ids = {d["id"] for d in json.loads((CONTENT / "domains.json").read_text(encoding="utf-8"))}
+    out = []
+    for path in sorted(GUIDES.glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        if not text.startswith("---"):
+            raise SystemExit(f"content/guides/{path.name}: missing --- frontmatter block")
+        _, fm, body = text.split("---", 2)
+        meta = {}
+        for line in fm.strip().splitlines():
+            key, _, value = line.partition(":")
+            meta[key.strip()] = value.strip()
+        for required in GUIDE_REQUIRED:
+            if not meta.get(required):
+                raise SystemExit(f"content/guides/{path.name}: frontmatter is missing `{required}`")
+        if meta["domain"] not in domain_ids:
+            raise SystemExit(f"content/guides/{path.name}: domain must be one of {', '.join(sorted(domain_ids))}")
+        out.append({
+            "id": meta["id"], "num": int(meta["num"]), "domain": meta["domain"], "series": meta["series"],
+            "title": meta["title"], "sub": meta["subtitle"], "hue": int(meta["hue"]),
+            "minutes": int(meta["minutes"]), "updated": meta["updated"], "source": meta["source"],
+            "related": [r.strip() for r in meta.get("related", "").split(",") if r.strip()],
+            "html": render_chapter_html(body.strip()), "file": path.name,
+        })
+    out.sort(key=lambda g: (g["domain"], g["num"]))
+    return out
 
 
 def load_deep():
@@ -188,7 +226,8 @@ def load_content():
               "ar": t.get("ar", ""), "say": t.get("say", "")} for t in glossary]
     qs = [{"ch": q["chapter"], "q": q["question"], "a": q["answer"],
            "terms": q.get("terms", [])} for q in questions]
-    return {"domains": domains, "chapters": chapters, "terms": terms, "questions": qs}
+    guides = load_guides()
+    return {"domains": domains, "chapters": chapters, "terms": terms, "questions": qs, "guides": guides}
 
 
 def validate(data):
@@ -245,6 +284,28 @@ def validate(data):
     for fig in sorted(fig_ids - embedded_figs):
         problems.append(f"figure {fig}: never embedded with [[fig:{fig}]]")
 
+    # Implementation guides: unique ids and numbers, real related chapters,
+    # and no embed that points at something missing.
+    seen_g, seen_n = set(), set()
+    for g in data.get("guides", []):
+        where = f"guide {g['id']} (content/guides/{g['file']})"
+        if g["id"] in seen_g:
+            problems.append(f"{where}: a second guide with this id")
+        if (g["domain"], g["num"]) in seen_n:
+            problems.append(f"{where}: num {g['num']} is already used in {g['domain']}")
+        if f"{g['num']:02d}-{g['id']}.md" != g["file"]:
+            problems.append(f"{where}: the file must be named {g['num']:02d}-{g['id']}.md")
+        seen_g.add(g["id"]); seen_n.add((g["domain"], g["num"]))
+        for r in g["related"]:
+            if r not in chapter_ids:
+                problems.append(f"{where}: related names '{r}', which is not a chapter")
+        for lab in re.findall(r'class="lab-embed" data-lab="([a-z0-9-]+)"', g["html"]):
+            if lab not in lab_ids:
+                problems.append(f"{where}: embeds unknown lab '{lab}'")
+        for fig in re.findall(r'class="fig-embed" data-fig="([a-z0-9-]+)"', g["html"]):
+            if fig not in fig_ids:
+                problems.append(f"{where}: embeds unknown figure '{fig}'")
+
     for cid in sorted(chapter_ids - icon_ids):
         problems.append(f"chapter {cid}: no entry in ICONS (src/icons.js)")
 
@@ -280,7 +341,8 @@ def build(target="site"):
     validate(data)
 
     app = inline_includes((SRC / "app.js").read_text(encoding="utf-8"))
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    shipped = dict(data, guides=[{k: v for k, v in g.items() if k != "file"} for g in data.get("guides", [])])
+    payload = json.dumps(shipped, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     body = "\n".join([
         (SRC / "shell.html").read_text(encoding="utf-8").rstrip(),
@@ -332,6 +394,9 @@ def build(target="site"):
     if deep:
         dw = sum(plain(c["deep"]) for c in deep)
         print(f"  in depth: {len(deep)} of {len(data['chapters'])} chapters · ~{dw:,} words")
+    if data.get("guides"):
+        gw = sum(plain(g["html"]) for g in data["guides"])
+        print(f"  implementation guides: {len(data['guides'])} · ~{gw:,} words")
     if target == "site":
         # The editable edition: the same site with its content left as plain
         # Markdown and JSON, rendered in the browser. See portable.py.

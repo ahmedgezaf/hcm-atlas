@@ -80,8 +80,9 @@ python scripts/import_portable.py path/to/moon-learning.html --apply  # write it
 | **Chapters** | 31 chapters, ~40,200 words — plus ~84,400 words of in-depth versions for all 22 HCM chapters |
 | **Figures** | 20 inline SVG diagrams |
 | **Labs** | 36 interactive pieces |
-| **Glossary** | 291 terms |
-| **Drill** | 182 questions |
+| **Guides** | 17 implementation guides and reference sheets, ~61,200 words — the Global HR build recorded part by part, a Redwood security build, a whole-implementation reference, and revision tables (confusing pairs, setup order, Oracle codes, class notes vs Oracle) |
+| **Glossary** | 404 terms |
+| **Drill** | 325 questions |
 | **Search** | <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>, or just <kbd>/</kbd>, across **every** collection at once — chapters, individual sections, terms, labs, figures and questions, with snippets and a jump straight to the heading that answers it. |
 | **Listen** | Any chapter read aloud by the browser's speech engine, paragraph by paragraph with the current one highlighted. Offline, free, no key. |
 
@@ -95,6 +96,7 @@ content/
   domains.json          the collections
   chapters/NN-id.md     one chapter each: frontmatter + Markdown
   deep/<id>.md          optional in-depth version of that chapter
+  guides/NN-id.md       implementation guides: frontmatter + Markdown
   glossary.json         terms, definitions, watch-outs
   questions.json        drill questions with model answers
   images/               optional chapter cover photos (none shipped)

@@ -15,6 +15,10 @@
    ===================================================================== */
 const DATA = JSON.parse(document.getElementById('hcm-data').textContent);
 const CH = DATA.chapters; const chById = id => CH.find(c=>c.id===id);
+/* Implementation guides: step-by-step build records, a content type of their
+   own (content/guides/). They belong to a collection like chapters do, but
+   carry no terms, labs or progress — they are reference, not curriculum. */
+const GD = DATA.guides || []; const gdById = id => GD.find(g=>g.id===id);
 /* A chapter can carry a second, longer body — the in-depth version, written in
    content/deep/<id>.md. S.depth picks which one every view reads, so the
    setting is the site's, not one chapter's. A chapter without one is simply
@@ -64,8 +68,9 @@ const CHD=()=>CH.filter(c=>c.domain===dom);
 const domTerms=()=>allTerms().filter(t=>chDomain(t.ch)===dom);
 const domQuestions=()=>DATA.questions.filter(q=>chDomain(q.ch)===dom);
 const domLabs=()=>LABS.filter(l=>chDomain(l.ch)===dom);
-const VIEWS=['home','chapters','labs','glossary','drill','about'];
-const SECTIONS=[['home','Home'],['chapters','Chapters'],['labs','Labs'],['glossary','Glossary'],['drill','Drill'],['about','About']];
+const VIEWS=['home','chapters','guides','labs','glossary','drill','about'];
+const domGuides=()=>GD.filter(g=>g.domain===dom);
+const SECTIONS=[['home','Home'],['chapters','Chapters'],['guides','Guides'],['labs','Labs'],['glossary','Glossary'],['drill','Drill'],['about','About']];
 
 /* ---------- router ----------
    #<domain>/<view>[/<id>[/<section>]] — e.g. #hcm/chapters/org/h-the-ldg.
@@ -76,7 +81,7 @@ function go(view, extra={}){
   if(extra.dom){ dom=extra.dom; delete extra.dom; }
   if(extra.depth){ S.depth=1; save(); delete extra.depth; }
   route={view,...extra};
-  lastHash=view==='overview'?'overview':[dom,view,extra.ch||extra.lab||'',extra.sec||''].filter(Boolean).join('/');
+  lastHash=view==='overview'?'overview':[dom,view,extra.ch||extra.lab||extra.guide||'',extra.sec||''].filter(Boolean).join('/');
   location.hash=lastHash; render(); if(!extra.sec) window.scrollTo({top:0});
 }
 function parseHash(){
@@ -88,6 +93,7 @@ function parseHash(){
   const [v,x,y]=rest; const r={view:VIEWS.includes(v)?v:'home'};
   if(r.view==='chapters'&&x){ r.ch=x; if(y) r.sec=y; }
   if(r.view==='labs'&&x) r.lab=x;
+  if(r.view==='guides'&&x){ r.guide=x; if(y) r.sec=y; }
   return r;
 }
 window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(h===lastHash) return; lastHash=h; route=parseHash(); render(); window.scrollTo({top:0}); });
@@ -99,14 +105,14 @@ function renderNav(){
   const r=document.documentElement;
   r.setAttribute('data-h',''); r.style.setProperty('--h', domById(dom).hue);
   $('#domainNav').innerHTML=DOMAINS.map(d=>`<button class="dtab ${!over&&d.id===dom?'on':''}" data-h style="--h:${d.hue}" data-dom="${d.id}" aria-current="${!over&&d.id===dom}">${icon('domain-'+d.id)}<span>${esc(d.short)}</span></button>`).join('');
-  $('#sectionNav').innerHTML=over?'':SECTIONS.map(([v,l])=>`<button class="sec-btn ${v===route.view?'on':''}" data-go="${v}" aria-current="${v===route.view}">${icon('nav-'+v)}<span>${l}</span></button>`).join('');
+  $('#sectionNav').innerHTML=over?'':SECTIONS.filter(([v])=>v!=='guides'||domGuides().length).map(([v,l])=>`<button class="sec-btn ${v===route.view?'on':''}" data-go="${v}" aria-current="${v===route.view}">${icon('nav-'+v)}<span>${l}</span></button>`).join('');
   $('#domainNav').querySelectorAll('[data-dom]').forEach(b=>b.addEventListener('click',()=>go('home',{dom:b.dataset.dom})));
   $('#sectionNav').querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 }
 function render(){
   speechStop();
   renderNav();
-  ({overview:renderOverview,home:renderHome,chapters:renderChapters,labs:renderLabs,glossary:renderGlossary,drill:renderDrill,about:renderAbout}[route.view]||renderOverview)($('#view'));
+  ({overview:renderOverview,home:renderHome,chapters:renderChapters,guides:renderGuides,labs:renderLabs,glossary:renderGlossary,drill:renderDrill,about:renderAbout}[route.view]||renderOverview)($('#view'));
   if(typeof readProgress==='function') requestAnimationFrame(readProgress);
 }
 document.querySelectorAll('[data-go]').forEach(b=>{ if(b.closest('.topbar')&&!b.closest('#sectionNav')) b.addEventListener('click',()=>go(b.dataset.go)); });
@@ -216,6 +222,7 @@ function renderHome(v){
     <button class="path3 card" data-go2="chapters" data-ch2="egypt-payroll"><span class="n">If you work in Egypt</span><h3>Social Insurance &amp; Salary Tax</h3><p>Oracle does not ship these rules. Knowing them is the differentiator.</p></button>
     <button class="path3 card" data-go2="chapters" data-ch2="hdl"><span class="n">If you want to be useful on day one</span><h3>Loading Data: HDL</h3><p>Bulk loads land on functional consultants. Most avoid them.</p></button>
   </div>
+  ${domGuides().length?`<button class="path3 card guideband" data-go2="guides"><span class="n">Implementation guides</span><h3>${domGuides().length} hands-on build guides</h3><p>Navigation, steps and the values used, recorded while building on a training pod. The chapters explain why; these show how.</p></button>`:''}
   <div class="callout" style="margin-top:22px"><b>Numbers move.</b> Egyptian insurable-wage limits rise every January; Saudi GOSI rates are phasing up through 2028; labour-law summaries still disagree on details. Statutory figures here were verified in 2026 and each chapter lists its sources. Re-check with the authority before quoting a figure to a client.</div>`:''}`;
   v.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>go('chapters',{ch:b.dataset.ch})));
   v.querySelectorAll('[data-go2]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go2, b.dataset.ch2?{ch:b.dataset.ch2}:{})));
@@ -229,7 +236,7 @@ function renderOverview(v){
     return `<button class="dcard glass" data-h style="--h:${d.hue}" data-open="${d.id}">
       <div class="dcard-top"><span class="dcard-ico">${icon('domain-'+d.id)}</span><div><div class="dcard-name">${esc(d.name)}</div><div class="dcard-tag">${esc(d.tagline)}</div></div></div>
       <p class="dcard-blurb">${esc(d.blurb)}</p>
-      <div class="dcard-stats"><span><b class="num">${chs.length}</b> chapters</span><span><b class="num">${mins}</b> min</span><span><b class="num">${pr.total}</b> terms</span>${labs?`<span><b class="num">${labs}</b> labs</span>`:''}</div>
+      <div class="dcard-stats"><span><b class="num">${chs.length}</b> chapters</span><span><b class="num">${mins}</b> min</span><span><b class="num">${pr.total}</b> terms</span>${labs?`<span><b class="num">${labs}</b> labs</span>`:''}${GD.filter(g=>g.domain===d.id).length?`<span><b class="num">${GD.filter(g=>g.domain===d.id).length}</b> guides</span>`:''}</div>
       <div class="dcard-prog"><div class="bar"><i style="width:${pct(pr.read,pr.chapters)}%"></i></div><span>${pr.read} of ${pr.chapters} chapters read</span></div>
     </button>`; };
   const started=CH.filter(c=>S.read[c.id]);
@@ -310,6 +317,45 @@ function renderReader(v,c){
   $('#askQ').addEventListener('keydown',async e=>{ if(e.key!=='Enter'||!e.target.value.trim()||!sample) return; const ans=$('#askA'); ans.textContent='Thinking…'; ans.classList.add('muted');
     try{ const text=$('#prose').innerText.slice(0,9000); const r=await sample(`You are a plain-spoken Oracle HCM Cloud trainer answering a question from a junior functional consultant working in Egypt or the Gulf. Ground the answer in the chapter text below; if the chapter does not cover it, say so and give your best general answer clearly labelled. Under 160 words, concrete, no filler.\n\nCHAPTER: ${c.title}\n${text}\n\nQUESTION: ${e.target.value.trim()}`,{onText:({text})=>{ans.textContent=text;ans.classList.remove('muted');},modelTier:'quick'}); ans.textContent=r.text; ans.classList.remove('muted'); }
     catch(err){ ans.textContent=err&&err.code==='not_granted'?'Asking is not enabled for this view.':'Could not get an answer right now.'; } });
+}
+
+/* ================= IMPLEMENTATION GUIDES ================= */
+const SERIES_BLURB={
+  'Global HR Implementation Guide':'One build, recorded part by part: from the first user on the pod to self-service. Read it in order the first time.',
+  'More guides':'A focused security build, the first self-implementation guide, and a reference that runs across a whole implementation.',
+  'Reference sheets':'Short tables for revision: pairs that get confused, the setup order, how to read Oracle codes, and where course notes differ from Oracle.',
+};
+const fmtDay=s=>{ const d=new Date(s+'T00:00:00'); return isNaN(d)?s:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); };
+function renderGuides(v){
+  if(route.guide){ const g=gdById(route.guide); if(g) return renderGuide(v,g); }
+  const list=domGuides();
+  if(!list.length){ v.innerHTML='<div class="view-head"><div><h1>Implementation guides</h1><p>This collection has no implementation guides yet.</p></div></div>'; return; }
+  const mins=list.reduce((a,g)=>a+g.minutes,0), series=[...new Set(list.map(g=>g.series))];
+  const row=g=>`<button class="chrow card" data-h style="--h:${g.hue}" data-guide="${g.id}"><div class="n">${icon('nav-guides')}<span>${g.num}</span></div><div><h3>${esc(g.title)}</h3><div class="s">${esc(g.sub)}</div></div><div class="m"><span>${g.minutes} min</span><span>${esc(fmtDay(g.updated))}</span></div></button>`;
+  v.innerHTML=`<div class="view-head"><div><div class="eyebrow">${list.length} guides · about ${Math.round(mins/60)} hours of reading</div><h1>Implementation guides</h1><p>Hands-on build guides written while configuring Oracle Fusion HCM on a shared training pod, for a fictional client, AIX, operating in Egypt and Saudi Arabia. Each page records the navigation, the steps, the values used and what a consultant watches for. The chapters explain why; these show how. The Word originals carry the screenshots — these pages carry the text, so it can be searched and read anywhere.</p></div></div>
+  ${series.map(s=>{ const gs=list.filter(g=>g.series===s); return `<section class="chgroup"><div class="chgroup-head"><span class="sec-k guide">${esc(s)}</span><p>${esc(SERIES_BLURB[s]||'')}</p><span class="n num">${gs.length} ${gs.length>1?'pages':'page'} · ${gs.reduce((a,g)=>a+g.minutes,0)} min</span></div><div class="chlist">${gs.map(row).join('')}</div></section>`; }).join('')}`;
+  v.querySelectorAll('[data-guide]').forEach(b=>b.addEventListener('click',()=>go('guides',{guide:b.dataset.guide})));
+}
+function renderGuide(v,g){
+  const sib=domGuides().filter(x=>x.series===g.series), i=sib.indexOf(g), prev=sib[i-1], next=sib[i+1];
+  const rel=g.related.map(chById).filter(Boolean);
+  v.innerHTML=`<div class="reader guide" data-h style="--h:${g.hue}"><article>
+    <div class="ch-head"><div class="eyebrow"><a href="#${dom}/guides" data-back>Implementation guides</a> · ${esc(g.series)}${sib.length>1?` · ${i+1} of ${sib.length}`:''}</div><h1>${esc(g.title)}</h1><p class="sub">${esc(g.sub)}</p><div class="meta"><span>${g.minutes} min read</span><span>·</span><span>Updated ${esc(fmtDay(g.updated))}</span>${speechButton(g)}</div></div>
+    <div class="guide-src"><span>From <b>${esc(g.source)}</b>. The client, AIX, is fictional, and the build was done on a shared Oracle training pod; the screenshots are in the original document.</span>${rel.length?`<span class="rel"><span>Read alongside</span>${rel.map(c=>`<button class="chip" type="button" data-ch="${c.id}" data-h style="--h:${c.hue}">Ch. ${c.num} · ${esc(c.title)}</button>`).join('')}</span>`:''}</div>
+    <div class="prose" id="prose">${g.html}</div>
+    <div class="ch-foot"><div class="ch-nav">${prev?`<button class="btn" data-guide="${prev.id}">← ${esc(prev.title)}</button>`:'<span></span>'}${next?`<button class="btn primary" data-guide="${next.id}">${esc(next.title)} →</button>`:`<button class="btn primary" data-back>All guides →</button>`}</div></div>
+  </article><aside class="reader-toc" id="toc"></aside></div>`;
+  // Wide tables scroll inside their own box rather than pushing the page sideways.
+  v.querySelectorAll('#prose table').forEach(t=>{ const w=document.createElement('div'); w.className='tbl-scroll'; t.parentNode.insertBefore(w,t); w.appendChild(t); });
+  const taken=new Set(); const hs=[...v.querySelectorAll('.prose h2')].filter(h=>!h.closest('.sources')&&!h.closest('.lab')); hs.forEach(h=>{ h.id=slugId(h.textContent,taken); });
+  $('#toc').innerHTML=`<div class="tt">On this page</div>${hs.map(h=>`<a href="#${h.id}" data-a="${h.id}">${esc(h.textContent)}</a>`).join('')}`; if(!hs.length) $("#toc").style.display="none";
+  $('#toc').querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); document.getElementById(a.dataset.a).scrollIntoView({behavior:'smooth',block:'start'});}));
+  const io=new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting){ $('#toc').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.a===en.target.id)); } }); },{rootMargin:'-10% 0px -80% 0px'}); hs.forEach(h=>io.observe(h));
+  if(route.sec){ const target=document.getElementById(route.sec); delete route.sec; if(target) requestAnimationFrame(()=>target.scrollIntoView({block:'start'})); }
+  $('#listenBtn')?.addEventListener('click',e=>{ const b=e.currentTarget; if(b.classList.contains('on')){ speechStop(); } else { b.classList.add('on'); speechStart(g); } });
+  v.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>go('chapters',{ch:b.dataset.ch})));
+  v.querySelectorAll('[data-guide]').forEach(b=>b.addEventListener('click',()=>go('guides',{guide:b.dataset.guide})));
+  v.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); go('guides'); }));
 }
 
 /* ================= GLOSSARY ================= */
@@ -519,7 +565,7 @@ function renderAbout(v){
    while a chapter is open; every other view hides them. */
 function readProgress(){
   const bar=$('#readbar'), top=$('#toTop'), prose=$('#prose');
-  const on=route.view==='chapters'&&!!route.ch&&!!prose;
+  const on=((route.view==='chapters'&&!!route.ch)||(route.view==='guides'&&!!route.guide))&&!!prose;
   bar.classList.toggle('on',on);
   if(!on){ top.hidden=true; return; }
   const r=prose.getBoundingClientRect(), span=Math.max(1,r.height-window.innerHeight*.6);

@@ -8,7 +8,7 @@ subtitle: Jobs, positions, grades — what work exists and at what level
 hue: 200
 minutes: 12
 labs: jobpos
-terms: job, position, grade, grade-step, job-family, position-synchronization, grade-rate, job-profile, shared-position
+terms: job, position, grade, grade-step, job-family, position-synchronization, grade-rate, job-profile, shared-position, workforce-structures, organization-levels-class, tree, tree-version, audit-flatten-trees, valid-grades, per-enforce-valid-grades, per-default-grade-from-job-position, position-type, hiring-status, ceiling-step, rate-type, grade-ladder, progression-grade-ladder, action-type, action, action-reason
 ---
 
 If Chapter 1 is the compliance skeleton, this is the work skeleton: how an organization defines what work exists, at what level, and in which seat. One distinction in this chapter — job versus position — is the most frequently tested concept in Oracle HCM interviews, and the fastest way to look unprepared in front of a trainer is to treat the two as synonyms.

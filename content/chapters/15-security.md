@@ -8,7 +8,7 @@ subtitle: What you can do versus whose data you can see
 hue: 300
 minutes: 11
 labs: security
-terms: job-role, abstract-role, duty-role, data-role-and-security-profile, area-of-responsibility-aor, role-provisioning-rule, security-console, ldap-synchronization, role-mapping, public-person-security-profile
+terms: job-role, abstract-role, duty-role, data-role-and-security-profile, area-of-responsibility-aor, role-provisioning-rule, security-console, ldap-synchronization, role-mapping, public-person-security-profile, implementation-user, ldap-identity-store, retrieve-latest-ldap-changes, send-pending-ldap-requests, role, privilege, hcm-data-role, security-profile, function-security-vs-data-security, role-mapping-role-provisioning-rule, autoprovision-requestable-self-requestable, autoprovision-roles-for-all-users, ora-prefix
 ---
 
 Security determines who can see and do what. A consultant needs conceptual fluency rather than deep architecture skill, but the vocabulary appears in almost every requirements workshop, and one distinction carries most of it: function versus data scope. The second half of this chapter is the part that earns its keep on a live project — how a role actually reaches a user, and what to check when someone opens a page and finds it empty.

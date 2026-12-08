@@ -67,6 +67,24 @@ def chapters(html):
     return out
 
 
+def guide_pages(html):
+    """The implementation guide blocks, written back as content/guides/NN-id.md."""
+    out = []
+    for m in re.finditer(r'<script type="text/markdown" class="src-guide">\n?(.*?)\n?</script>', html, re.S):
+        text = m.group(1).strip()
+        gid = re.search(r"^id:\s*(\S+)\s*$", text, re.M)
+        num = re.search(r"^num:\s*(\d+)\s*$", text, re.M)
+        if not (text.startswith("---") and gid and num):
+            snippet = text[:60].replace(NL, " ")
+            raise SystemExit(f"A guide block is missing its --- settings, id: or num: — it starts: {snippet!r}")
+        out.append({"id": gid.group(1), "num": int(num.group(1)), "text": text})
+    ids = [g["id"] for g in out]
+    dupes = sorted({i for i in ids if ids.count(i) > 1})
+    if dupes:
+        raise SystemExit(f"Two or more guide blocks share an id: {', '.join(dupes)}")
+    return out
+
+
 def deep_chapters(html):
     """The in-depth blocks. Each carries only `id:` and `minutes:`, so it is
     named after the chapter it belongs to rather than numbered."""
@@ -119,6 +137,12 @@ def main():
             images[CONTENT / "images" / cover[0]] = cover[1]
 
     deep_incoming = deep_chapters(html)
+    guide_incoming = guide_pages(html)
+    guide_existing = {}
+    for path in (CONTENT / "guides").glob("*.md") if (CONTENT / "guides").exists() else []:
+        m = re.search(r"^id:\s*(\S+)\s*$", path.read_text(encoding="utf-8"), re.M)
+        if m:
+            guide_existing[m.group(1)] = path
     deep_existing = {p.stem: p for p in (CONTENT / "deep").glob("*.md")} if (CONTENT / "deep").exists() else {}
 
     existing = {}
@@ -146,9 +170,18 @@ def main():
             changes.append((target, text))
     gone = sorted(set(existing) - {c["id"] for c in incoming})
     deep_gone = sorted(set(deep_existing) - {c["id"] for c in deep_incoming})
+    for g in guide_incoming:
+        target = CONTENT / "guides" / f"{g['num']:02d}-{g['id']}.md"
+        text = g["text"] + NL
+        old = guide_existing.get(g["id"])
+        if old and old != target:
+            renames.append((old, target))
+        if not target.exists() or target.read_text(encoding="utf-8") != text or (old and old != target):
+            changes.append((target, text))
+    guide_gone = sorted(set(guide_existing) - {g["id"] for g in guide_incoming})
 
     rel = lambda p: p.relative_to(ROOT).as_posix()
-    if not changes and not renames and not gone and not deep_gone and not images:
+    if not changes and not renames and not gone and not deep_gone and not guide_gone and not images:
         print("Nothing to import — content/ already matches this file.")
         return
     if args.check:
@@ -166,6 +199,9 @@ def main():
         print(f"  image    {rel(path)}")
     for cid in gone:
         print(f"  {'removed' if args.apply and args.prune else 'NOT IN FILE'}  {rel(existing[cid])}"
+              + ("" if args.prune else "   (kept; pass --prune to remove)"))
+    for gid in guide_gone:
+        print(f"  {'removed' if args.apply and args.prune else 'NOT IN FILE'}  {rel(guide_existing[gid])}"
               + ("" if args.prune else "   (kept; pass --prune to remove)"))
     for cid in deep_gone:
         print(f"  {'removed' if args.apply and args.prune else 'NOT IN FILE'}  {rel(deep_existing[cid])}"
@@ -188,6 +224,8 @@ def main():
             existing[cid].unlink()
         for cid in deep_gone:
             deep_existing[cid].unlink()
+        for gid in guide_gone:
+            guide_existing[gid].unlink()
     print("\nDone. Now run  python build.py  — it will refuse to build if anything references something missing.")
 
 

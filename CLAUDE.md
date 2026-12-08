@@ -10,6 +10,7 @@ bundler and no `node_modules`. Keep it that way unless the user asks otherwise.
 content/domains.json        the collections: id, name, tagline, blurb, hue
 content/chapters/NN-id.md   one chapter each: frontmatter + Markdown
 content/deep/<id>.md        optional in-depth version of that chapter
+content/guides/NN-id.md     implementation guides and reference sheets
 content/glossary.json       every term, its definition, its chapter
 content/questions.json      drill questions with model answers
 content/images/             optional chapter cover photos
@@ -178,6 +179,43 @@ good candidate would actually say — not a pointer to a chapter.
 { "chapter": "costing", "question": "…?", "answer": "…",
   "terms": ["costing"] }
 ```
+
+## Adding an implementation guide
+
+Guides are hands-on build records, not chapters: they show the navigation, the
+steps and the values used, and point back to the chapters that explain why.
+Create `content/guides/NN-id.md` (NN is display order across all guides):
+
+```
+---
+id: gh-b-enterprise-structures
+num: 3
+domain: hcm
+series: Global HR Implementation Guide
+title: Part B: Enterprise Structures
+subtitle: One line shown under the title
+hue: 214
+minutes: 36
+updated: 2026-12-08
+source: Where the text came from (document name and version)
+related: org, workforce
+---
+```
+
+`series` groups guides on the Guides page (add a blurb to `SERIES_BLURB` in
+`src/app.js` for a new one); `related` must be chapter ids. Each `## ` heading
+becomes a section in the page's contents and in search. Guides may use the
+wider Markdown subset below — `### ` headings, `1. ` ordered lists, pipe
+tables and multi-paragraph `> ` blockquotes — and `portable-md.js` renders
+all of them identically, so `--check-portable` covers guides too.
+
+Two traps from converting Word documents: an ordered list followed straight
+by a bulleted one is swallowed by Python-Markdown (put a bold label line such
+as `**Notes**` between them), and `[prefix]_[type]_` style codes read as
+italics unless they are in backticks.
+
+The client in the guides is fictional (AIX). Keep it that way: no employer,
+trainer, provider or personal names, no e-mail addresses, no screenshots.
 
 ## Adding a lab
 

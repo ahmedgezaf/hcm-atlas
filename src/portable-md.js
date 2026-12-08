@@ -2,8 +2,9 @@
    PORTABLE MARKDOWN — the renderer the editable edition uses in place of
    the Python build.
    ---------------------------------------------------------------------
-   It handles exactly the subset the chapters use, and no more: `##`
-   headings, paragraphs, `- ` bullets, `> ` blockquotes, fenced code,
+   It handles exactly the subset the content uses, and no more: `##` and
+   `###` headings, paragraphs, `- ` bullets, `1. ` numbered steps and pipe
+   tables (the implementation guides need the last three), `> ` blockquotes, fenced code,
    **bold**, *italic*, `code`, and the [[lab:id]] / [[fig:id]] embeds.
    Then, like build.py, it wraps the "Common mistakes" and "Sources"
    sections and turns the bare URLs in Sources into links.
@@ -31,7 +32,12 @@ function mdInline(s) {
   return s.replace(/\uE000(\d+)\uE001/g, (_, n) => codes[+n]);
 }
 
-const MD_BLOCK_START = /^(```|## |- |> |<(div|figure) )/;
+const MD_BLOCK_START = /^(```|#{2,3} |- |\d+\. |> |\||<(div|figure) )/;
+const MD_TABLE_RULE = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
+/* A table row's cells, the way Python-Markdown's tables extension reads them. */
+function mdCells(line) {
+  return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+}
 
 function mdRender(src) {
   src = src
@@ -56,14 +62,37 @@ function mdRender(src) {
       out.push(line.trim()); i += 1;
     } else if (/^## /.test(line)) {
       out.push('<h2>' + mdInline(line.slice(3).trim()) + '</h2>'); i += 1;
+    } else if (/^### /.test(line)) {
+      out.push('<h3>' + mdInline(line.slice(4).trim()) + '</h3>'); i += 1;
+    } else if (/^\d+\. /.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\d+\. /.test(lines[i])) { items.push('<li>' + mdInline(lines[i].replace(/^\d+\. /, '').trim()) + '</li>'); i += 1; }
+      out.push('<ol>\n' + items.join('\n') + '\n</ol>');
+    } else if (/^\|/.test(line) && i + 1 < lines.length && MD_TABLE_RULE.test(lines[i + 1])) {
+      const head = mdCells(line), body = [];
+      i += 2;
+      while (i < lines.length && /^\|/.test(lines[i])) { body.push(mdCells(lines[i])); i += 1; }
+      const cell = (tag, c) => `<${tag}>${mdInline(c)}</${tag}>`;
+      const row = (tag, cells) => '<tr>\n' + head.map((_, k) => cell(tag, cells[k] || '')).join('\n') + '\n</tr>';
+      out.push('<table>\n<thead>\n' + row('th', head) + '\n</thead>\n<tbody>\n' + body.map(r => row('td', r)).join('\n') + '\n</tbody>\n</table>');
     } else if (/^- /.test(line)) {
       const items = [];
       while (i < lines.length && /^- /.test(lines[i])) { items.push('<li>' + mdInline(lines[i].slice(2).trim()) + '</li>'); i += 1; }
       out.push('<ul>\n' + items.join('\n') + '\n</ul>');
     } else if (/^>/.test(line)) {
-      const buf = [];
-      while (i < lines.length && /^>/.test(lines[i])) { buf.push(lines[i].replace(/^> ?/, '')); i += 1; }
-      out.push('<blockquote>\n<p>' + mdInline(buf.join('\n').trim()) + '</p>\n</blockquote>');
+      // Python-Markdown carries a quote across a blank line when the next line
+      // quotes again, so two callouts in a row are one quote, two paragraphs.
+      const paras = [[]];
+      while (i < lines.length) {
+        if (/^>/.test(lines[i])) {
+          const t = lines[i].replace(/^> ?/, '');
+          if (/^\s*$/.test(t)) paras.push([]); else paras[paras.length - 1].push(t);
+          i += 1;
+        } else if (/^\s*$/.test(lines[i]) && i + 1 < lines.length && /^>/.test(lines[i + 1])) {
+          paras.push([]); i += 1;
+        } else break;
+      }
+      out.push('<blockquote>\n' + paras.filter(q => q.length).map(q => '<p>' + mdInline(q.join('\n').trim()) + '</p>').join('\n') + '\n</blockquote>');
     } else {
       const buf = [];
       while (i < lines.length && !/^\s*$/.test(lines[i]) && !MD_BLOCK_START.test(lines[i])) { buf.push(lines[i]); i += 1; }

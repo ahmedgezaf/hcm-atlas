@@ -8,7 +8,7 @@ subtitle: The government platforms a Saudi implementation runs on
 hue: 130
 minutes: 9
 labs: gratuity
-terms: gosi, qiwa, mudad, nitaqat-saudization, wps-and-sif-file, iqama-and-visa-linked-employment-data, end-of-service-benefit-eosb-gratuity
+terms: gosi, qiwa, mudad, nitaqat-saudization, wps-and-sif-file, iqama-and-visa-linked-employment-data, end-of-service-benefit-eosb-gratuity, mudad-wps, nitaqat
 ---
 
 A Saudi implementation runs on government platforms that have no Egyptian equivalent, and Oracle's generic Gulf localization does not reach them. This chapter covers the systems, the numbers that matter, and the ways a Saudi implementation differs structurally from an Egyptian one.

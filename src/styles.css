@@ -299,6 +299,7 @@ pre.code{background:var(--navy);color:var(--navy-ink);border-radius:8px;padding:
 
 /* ---- Functional / Technical sections */
 .sec-k{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-family:var(--display);font-weight:800;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;background:var(--gold-soft);color:var(--gold);white-space:nowrap}
+.sec-k.guide{background:var(--gold-soft);color:var(--gold)}
 .sec-k.technical{background:var(--sky-soft);color:var(--sky)}
 .sec-lbl{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 16px}
 .sec-lbl p{margin:0;flex:1 1 380px;font-size:14px;color:var(--muted);font-family:var(--body);max-width:78ch}
@@ -343,6 +344,25 @@ pre.code{background:var(--navy);color:var(--navy-ink);border-radius:8px;padding:
 .gl-letter{scroll-margin-top:172px}
 @media (max-width:700px){.gl-az{position:static}.gl-letter{scroll-margin-top:112px}.to-top{right:14px;bottom:14px}}
 .dcard-prog .bar{box-shadow:inset 0 0 0 1px var(--line)}
+
+/* ---- implementation guides: the source line, sub-headings, steps and tables */
+.guide-src{margin:4px 0 26px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13.5px;line-height:1.55;color:var(--muted);display:grid;gap:10px;max-width:68ch}
+.guide-src b{color:var(--ink-2);font-weight:700}
+.guide-src .rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.guide-src .rel>span{font-weight:700;color:var(--ink-2);margin-right:2px}
+.guide-src .chip{cursor:pointer;border:1px solid var(--line);font-family:var(--ui)}
+.guide-src .chip:hover{border-color:var(--ink-2)}
+.ch-head .eyebrow a{color:inherit}
+.guideband{margin-top:12px;width:100%}
+.prose h3{font-family:var(--display);font-size:18px;margin:28px 0 10px;letter-spacing:-.01em;scroll-margin-top:122px}
+.prose ol{padding-left:24px;margin:0 0 18px}
+.prose ol li{margin-bottom:6px;padding-left:2px}
+.tbl-scroll{max-width:100%;overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.prose table{border-collapse:collapse;width:100%;font-family:var(--ui);font-size:14px;line-height:1.5}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line);min-width:110px}
+.prose th{background:var(--surface-2);font-weight:700;color:var(--ink)}
+.prose tr:last-child td{border-bottom:0}
+.guide .prose p,.guide .prose li{overflow-wrap:anywhere}
 
 /* ---- READER */
 .reader{display:grid;grid-template-columns:1fr 230px;gap:40px;align-items:start}
@@ -398,6 +418,8 @@ pre.code{background:var(--navy);color:var(--navy-ink);border-radius:8px;padding:
 .kt .row{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .kt .row b{font-family:var(--display);font-size:14.5px;display:block}
 .kt .row span{font-size:14px;color:var(--ink-2)}
+.kt .row>*,.gterm>*{min-width:0}
+.kt .row b,.kt .row span,.gterm b,.gterm .d,.gterm .w{overflow-wrap:anywhere}
 .known{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;color:transparent;flex:none;margin-top:2px}
 .known svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .known.on{background:var(--good);border-color:var(--good);color:#fff}
@@ -718,6 +740,7 @@ pre.code{background:var(--navy);color:var(--navy-ink);border-radius:8px;padding:
 .face.back{transform:rotateY(180deg);overflow:auto}
 .face .q{font-family:var(--display);font-size:clamp(20px,2.6vw,26px);font-weight:700;line-height:1.25;margin:auto 0}
 .face .a{font-size:15.5px;color:var(--ink);display:grid;gap:10px;overflow:auto;font-family:var(--body)}
+.face .q,.face .a{overflow-wrap:anywhere}
 .face .a .lb{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--p);font-family:var(--ui)}
 /* A long chapter name is the widest thing on a drill card. It wraps inside
    its chip rather than pushing the counter off the edge on a phone. */
@@ -900,6 +923,8 @@ pre.code{background:var(--navy);color:var(--navy-ink);border-radius:8px;padding:
    Tokens are forced back to the light set so a reader in dark mode does not
    print a black page. */
 @media print{
+  .tbl-scroll{overflow:visible;border:0}
+  .guide-src .rel{display:none}
   /* The two dark blocks are selected with an attribute, so a bare :root here
      loses to them on specificity and a dark-mode reader prints near-white text
      on white paper. Match their specificity and win on order instead, and

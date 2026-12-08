@@ -40,6 +40,12 @@ def check(content_dir, src_dir, parse_frontmatter, render_chapter_html):
             body = path.read_text(encoding="utf-8").split("---", 2)[2].strip()
             chapters.append({"id": path.stem + " (in depth)", "body": body,
                              "py": render_chapter_html(body)})
+    # The implementation guides are rendered by the same two renderers too.
+    guide_dir = content_dir / "guides"
+    if guide_dir.exists():
+        for path in sorted(guide_dir.glob("*.md")):
+            body = path.read_text(encoding="utf-8").split("---", 2)[2].strip()
+            chapters.append({"id": "guide " + path.stem, "body": body, "py": render_chapter_html(body)})
 
     runner = (src_dir / "portable-md.js").read_text(encoding="utf-8") + """
 const fs = require('fs');
@@ -247,6 +253,13 @@ def render(root, inline_includes, title, description, fonts, favicon):
         _script_safe(text, f"content/deep/{path.name}")
         deep_blocks.append(f'<script type="text/markdown" class="src-deep">\n{text}\n</script>')
 
+    guide_dir = content / "guides"
+    guide_blocks = []
+    for path in sorted(guide_dir.glob("*.md")) if guide_dir.exists() else []:
+        text = path.read_text(encoding="utf-8").replace("\r\n", "\n").strip()
+        _script_safe(text, f"content/guides/{path.name}")
+        guide_blocks.append(f'<script type="text/markdown" class="src-guide">\n{text}\n</script>')
+
     app = inline_includes((src / "app.js").read_text(encoding="utf-8"))
     loader = (src / "portable-md.js").read_text(encoding="utf-8") + "\n" + LOADER
     styles = (src / "styles.css").read_text(encoding="utf-8")
@@ -283,10 +296,15 @@ def render(root, inline_includes, title, description, fonts, favicon):
               "id: names the chapter it belongs to; minutes: is its own reading time.")
          + "\n\n".join(deep_blocks) + "\n") if deep_blocks else "",
 
-        rule(4, "GLOSSARY", "Every term. Its id must also appear in its chapter's terms: line."),
+        (rule(4, "IMPLEMENTATION GUIDES",
+              "Step-by-step build guides, one block per page. num: sets the order; related: names "
+              "chapters to read alongside; series: groups the pages of one guide.")
+         + "\n\n".join(guide_blocks) + "\n") if guide_blocks else "",
+
+        rule(5, "GLOSSARY", "Every term. Its id must also appear in its chapter's terms: line."),
         f'<script type="application/json" id="src-glossary">\n{glossary}\n</script>\n',
 
-        rule(5, "DRILL QUESTIONS", "Every question, with the answer a good candidate would give."),
+        rule(6, "DRILL QUESTIONS", "Every question, with the answer a good candidate would give."),
         f'<script type="application/json" id="src-questions">\n{questions}\n</script>\n',
 
         "\n<!-- " + "#" * 72 + "\n     ENGINE  ·  everything below makes the site work. Rarely edited.\n     "
@@ -330,8 +348,8 @@ LOADER = r"""
     }
   }
   var domains = json('src-domains', 'CONTENT 1 · COLLECTIONS');
-  var glossary = json('src-glossary', 'CONTENT 4 · GLOSSARY');
-  var questions = json('src-questions', 'CONTENT 5 · DRILL QUESTIONS');
+  var glossary = json('src-glossary', 'CONTENT 5 · GLOSSARY');
+  var questions = json('src-questions', 'CONTENT 6 · DRILL QUESTIONS');
   var chapters = [];
   var REQUIRED = ['id', 'num', 'domain', 'track', 'title', 'subtitle', 'hue', 'minutes'];
   document.querySelectorAll('script.src-chapter').forEach(function (el, i) {
@@ -369,8 +387,28 @@ LOADER = r"""
       problems.push('CONTENT 3 · in-depth block ' + (i + 1) + (hint ? ' (id: ' + hint + ')' : '') + ': ' + e.message);
     }
   });
+  var guides = [];
+  var GREQ = ['id', 'num', 'domain', 'series', 'title', 'subtitle', 'hue', 'minutes', 'updated', 'source'];
+  document.querySelectorAll('script.src-guide').forEach(function (el, i) {
+    try {
+      var parsed = mdFrontmatter(el.textContent.trim()), meta = parsed.meta;
+      GREQ.forEach(function (k) {
+        if (meta[k] === undefined || meta[k] === '' || (typeof meta[k] === 'number' && isNaN(meta[k])))
+          throw new Error('its settings are missing "' + k + ':"');
+      });
+      guides.push({ id: meta.id, num: meta.num, domain: meta.domain, series: meta.series, title: meta.title,
+        sub: meta.subtitle, hue: meta.hue, minutes: meta.minutes, updated: meta.updated, source: meta.source,
+        related: String(meta.related || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+        html: mdRender(parsed.body) });
+    } catch (e) {
+      var hint = (el.textContent.match(/^id:\s*(\S+)/m) || [])[1];
+      problems.push('CONTENT 4 · guide block ' + (i + 1) + (hint ? ' (id: ' + hint + ')' : '') + ': ' + e.message);
+    }
+  });
+  guides.sort(function (a, b) { return a.domain < b.domain ? -1 : a.domain > b.domain ? 1 : a.num - b.num; });
   var data = {
     domains: domains,
+    guides: guides,
     chapters: chapters,
     terms: glossary.map(function (t) { return { id: t.id, name: t.name, what: t.definition, trap: t.watchOut || '', ch: t.chapter, ar: t.ar || '', say: t.say || '' }; }),
     questions: questions.map(function (q) { return { ch: q.chapter, q: q.question, a: q.answer, terms: q.terms || [] }; })
@@ -411,6 +449,13 @@ CHECKER = r"""
         });
       });
       if (!ICONS[c.id]) P.push('Chapter ' + c.id + ': has no icon yet (ENGINE → const ICONS)');
+    });
+    var gseen = {};
+    (DATA.guides || []).forEach(function (g) {
+      if (gseen[g.id]) P.push('Two guides share the id "' + g.id + '"');
+      gseen[g.id] = 1;
+      if (!domIds.has(g.domain)) P.push('Guide ' + g.id + ': domain "' + g.domain + '" is not one of the COLLECTIONS');
+      g.related.forEach(function (r) { if (!chIds.has(r)) P.push('Guide ' + g.id + ': related: names "' + r + '", which is not a chapter'); });
     });
     var listed = new Set();
     CH.forEach(function (c) { c.terms.forEach(function (t) { listed.add(t); }); });
